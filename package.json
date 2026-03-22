@@ -1,0 +1,24 @@
+{
+  "name": "eslint-plugin-defensive-coding",
+  "version": "1.0.0",
+  "description": "ESLint plugin to detect defensive coding anti-patterns",
+  "author": "Dee Gmiterko <d.gmiterko@gmail.com>",
+	"license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "defensive-coding",
+    "antipatterns"
+  ],
+  "homepage": "https://github.com/dee-gmiterko/eslint-plugin-defensive-coding/",
+	"repository": "github:dee-gmiterko/eslint-plugin-defensive-coding",
+	"engines": {
+    "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=8.0.0"
+  }
+}
