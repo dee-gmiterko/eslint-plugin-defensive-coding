@@ -1,8 +1,6 @@
 # eslint-plugin-defensive-coding
 
-ESLint rules collection of things I do not want to see in code review again. This plugin detects defensive coding anti-patterns and helps enforce better coding practices.
-
-For the best developer experience, it is highly recommended to use this plugin together with [eslint-formatter-actionable](../eslint-formatter-actionable/README.md), which provides full line replacement recommendations and makes reported messages more actionable.
+ESLint rules collection of things I do not want to see in code review again. Plugin detects defensive coding anti-patterns and helps enforce better coding practices.
 
 ## Installation
 
@@ -54,7 +52,9 @@ Disallows fallback to empty string patterns like `value || ""` or `value ?? ""`.
 const text = response.text || "";
 
 // ✅ Correct
-const text = response.text; // Handle missing values properly
+if (response.text) {
+  const text = response.text; // Handle missing values properly
+}
 ```
 
 ### `no-re-exports`
@@ -67,7 +67,7 @@ export { Something } from './module';
 export * from './another-module';
 
 // ✅ Correct
-// Import directly from the source module where needed
+// Import directly from the source module at the place of use, dont hide sources
 import { Something } from './module';
 ```
 
@@ -111,13 +111,3 @@ console.log("🚀 Starting server...");
 // ✅ Correct
 console.log("Starting server...");
 ```
-
-## Recommended Formatter
-
-To get the most out of these rules—especially when plugins offer line replacements or detailed suggestions—use the **`actionable`** formatter.
-
-```bash
-eslint --format eslint-formatter-actionable src
-```
-
-`eslint-formatter-actionable` displays more information than the default formatter, including source lines for quick reference, and provides inline "Fixed" previews.
