@@ -3,6 +3,7 @@
  */
 
 import noEmptyFallback from "./rules/no-empty-fallback.js";
+import noEnumElseFallback from "./rules/no-enum-else-fallback.js";
 import noReExports from "./rules/no-re-exports.js";
 import noDynamicImport from "./rules/no-dynamic-import.js";
 import noEmojiInScript from "./rules/no-emoji-in-script";
@@ -13,6 +14,7 @@ const configs = {
     plugins: ["defensive-coding"],
     rules: {
       "defensive-coding/no-empty-fallback": "error",
+      "defensive-coding/no-enum-else-fallback": "error",
       "defensive-coding/no-re-exports": "error",
       "defensive-coding/no-dynamic-import": "error",
       "defensive-coding/no-emojis-in-script": "error",
@@ -29,6 +31,7 @@ const plugin = {
   },
   rules: {
     "no-empty-fallback": noEmptyFallback,
+    "no-enum-else-fallback": noEnumElseFallback,
     "no-re-exports": noReExports,
     "no-dynamic-import": noDynamicImport,
     "no-emojis-in-script": noEmojiInScript,
